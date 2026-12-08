@@ -1145,16 +1145,28 @@ namespace ExwhyzeeSP.Web.Areas.Service
         public static string HeadteacherOrPrincipal()
         {
             string i = "Principal";
-            using (var db = new ApplicationDbContext())
+            try
             {
-
-                var abc = db.Settings.FirstOrDefault();
-
-                if (abc.IsPrimaryNursery == true)
+                using (var db = new ApplicationDbContext())
                 {
-                    i = "Head Teacher";
+                    var abc = db.Settings.AsNoTracking().FirstOrDefault();
+
+                    if (abc != null)
+                    {
+                        if (!string.IsNullOrWhiteSpace(abc.PrincipalTitle))
+                        {
+                            return abc.PrincipalTitle.Trim();
+                        }
+                        if (abc.IsPrimaryNursery == true)
+                        {
+                            i = "Head Teacher";
+                        }
+                    }
                 }
-            };
+            }
+            catch
+            {
+            }
             return i;
         }
 

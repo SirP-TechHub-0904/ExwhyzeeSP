@@ -40,6 +40,14 @@ namespace ExwhyzeeSP.Data.Seed
                 return;
             }
 
+            // Ensure critical Settings columns exist immediately before other batches
+            await context.Database.ExecuteSqlRawAsync(@"
+IF OBJECT_ID(N'dbo.Settings', N'U') IS NOT NULL
+BEGIN
+    IF COL_LENGTH('dbo.Settings', 'PrincipalTitle') IS NULL
+        ALTER TABLE dbo.Settings ADD [PrincipalTitle] nvarchar(max) NULL;
+END");
+
             // Existing school database: run idempotent ApplyWebsiteCMS.sql batches safely
             var sqlScript = LoadEmbeddedScript();
             if (!string.IsNullOrWhiteSpace(sqlScript))
@@ -214,6 +222,10 @@ BEGIN
     IF COL_LENGTH('dbo.DataConfigs', 'WebmailUseDefaultCredentials') IS NULL ALTER TABLE dbo.DataConfigs ADD [WebmailUseDefaultCredentials] bit NOT NULL CONSTRAINT DF_DataConfigs_WebmailUseDefaultCredentials DEFAULT (0);
     IF COL_LENGTH('dbo.DataConfigs', 'CCmails') IS NULL ALTER TABLE dbo.DataConfigs ADD [CCmails] nvarchar(max) NULL;
     IF COL_LENGTH('dbo.DataConfigs', 'BBmails') IS NULL ALTER TABLE dbo.DataConfigs ADD [BBmails] nvarchar(max) NULL;
+END
+IF OBJECT_ID(N'dbo.Settings', N'U') IS NOT NULL
+BEGIN
+    IF COL_LENGTH('dbo.Settings', 'PrincipalTitle') IS NULL ALTER TABLE dbo.Settings ADD [PrincipalTitle] nvarchar(max) NULL;
 END");
 
             // Keep __EFMigrationsHistory in sync so EF Core doesn't attempt to re-create existing tables

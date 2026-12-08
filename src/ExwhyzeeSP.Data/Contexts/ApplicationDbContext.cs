@@ -71,6 +71,7 @@ namespace ExwhyzeeSP.Data.Contexts
                 {
                     optionsBuilder.UseSqlServer(connStr, sqlOptions =>
                     {
+                        sqlOptions.UseCompatibilityLevel(120);
                         sqlOptions.EnableRetryOnFailure(
                             maxRetryCount: 3,
                             maxRetryDelay: TimeSpan.FromSeconds(5),

@@ -480,6 +480,9 @@ namespace ExwhyzeeSP.Core.Entities
         public string RemitaInstruction { get; set; }
         public string RemitaButton { get; set; }
 
+        [Display(Name = "Head of School Title (e.g. Principal, Rector, Head Teacher)")]
+        public string PrincipalTitle { get; set; }
+
     }
 }
 

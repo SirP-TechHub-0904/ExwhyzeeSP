@@ -2812,6 +2812,9 @@ namespace ExwhyzeeSP.Data.Migrations
                     b.Property<string>("PortalLink")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("PrincipalTitle")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<int>("PrintOutOption")
                         .HasColumnType("int");
 

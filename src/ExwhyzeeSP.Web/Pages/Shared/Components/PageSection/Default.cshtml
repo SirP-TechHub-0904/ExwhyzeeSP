@@ -1,4 +1,4 @@
-﻿@model ICollection<ExwhyzeeSP.Core.Models.PageSection>
+@model ICollection<ExwhyzeeSP.Core.Models.PageSection>
 @using System.Text.RegularExpressions;
 @using ExwhyzeeSP.Services;
 @{
@@ -2008,36 +2008,27 @@
     }
     else if (item.TemplateKey == "42")
     {
-        <div class="section-block @item.CustomClass">
-            <div class="container">
-                <div class="row">
-                    <!-- Right Side START -->
-                    <div class="col-md-2 col-12">
-                    </div>
-                    <div class="col-md-8 col-sm-12 col-12">
-                        <div class="services-single-right">
+        <div class="@item.CustomClass">
+            <div class="">
+                <div class="">
+                     
+                    <div class="">
+                        <div class="">
                             @if (!String.IsNullOrEmpty(item.ImageUrl))
                             {
                                 <div style="text-align:center;margin:0 auto;">
-                                </div>
+                               
                                 <img src="@item.ImageUrl" class="rounded-border" alt="@item.Title" style="text-align:center;margin:0 auto;">
-                            }
-                            <div class="text-content-big mt-20">
+                            </div>
+                             }
+                            <div class="">
                                 @Html.Raw(item.FullDescription)
                             </div>
 
-                            <div class="section-single-heading mt-50">
-                                <h4>@item.MiniTitle</h4>
-                            </div>
-                            <div class="text-content-big mt-15">
-                                <p>
-                                    @item.Qoute
-                                </p>
-                            </div>
+                           
 
                         </div>
                     </div>
-                    <!-- Right Side END -->
                 </div>
             </div>
         </div>

@@ -58,6 +58,7 @@ builder.Services.AddDbContext<ApplicationDbContext>((serviceProvider, options) =
     {
         options.UseSqlServer(connStr, sqlOptions =>
         {
+            sqlOptions.UseCompatibilityLevel(120);
             sqlOptions.EnableRetryOnFailure(
                 maxRetryCount: 3,
                 maxRetryDelay: TimeSpan.FromSeconds(5),
@@ -133,15 +134,41 @@ var app = builder.Build();
 using (var scope = app.Services.CreateScope())
 {
     var services = scope.ServiceProvider;
+    var logger = services.GetRequiredService<Microsoft.Extensions.Logging.ILogger<Program>>();
+    var seenConnStrings = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
     try
     {
         var dbContext = services.GetRequiredService<ApplicationDbContext>();
+        var defaultConn = Environment.GetEnvironmentVariable("DEFAULT_DB_CONNECTION");
+        if (!string.IsNullOrWhiteSpace(defaultConn)) seenConnStrings.Add(defaultConn);
         await ExwhyzeeSP.Data.Seed.WebsiteCmsSchemaInitializer.EnsureAppliedAsync(dbContext);
     }
     catch (Exception ex)
     {
-        var logger = services.GetRequiredService<Microsoft.Extensions.Logging.ILogger<Program>>();
-        logger.LogError(ex, "An error occurred while ensuring Website CMS schema.");
+        logger.LogError(ex, "An error occurred while ensuring Website CMS schema on default DB.");
+    }
+
+    // Also ensure all configured multi-tenant databases have the latest columns (e.g. PrincipalTitle)
+    for (int i = 1; i <= 50; i++)
+    {
+        var tenantConn = Environment.GetEnvironmentVariable($"TENANT_{i}_CONNECTION");
+        if (string.IsNullOrWhiteSpace(tenantConn) || !seenConnStrings.Add(tenantConn))
+        {
+            continue;
+        }
+        try
+        {
+            var opts = new DbContextOptionsBuilder<ApplicationDbContext>()
+                .UseSqlServer(tenantConn, sql => sql.UseCompatibilityLevel(120))
+                .Options;
+            await using var tenantDb = new ApplicationDbContext(opts);
+            await ExwhyzeeSP.Data.Seed.WebsiteCmsSchemaInitializer.EnsureAppliedAsync(tenantDb);
+        }
+        catch (Exception ex)
+        {
+            logger.LogError(ex, "An error occurred while ensuring schema for TENANT_{TenantIndex}.", i);
+        }
     }
 }
 

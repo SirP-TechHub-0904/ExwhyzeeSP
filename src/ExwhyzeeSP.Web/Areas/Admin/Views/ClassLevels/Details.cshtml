@@ -355,9 +355,9 @@
                                                     {
                                                         if (User.IsInRole("SuperAdmin") && item.ShowSubject == false)
                                                         {
-                                                            <tr>
+                                                            <tr style="background-color:#fff5f5;">
                                                                 <td>
-                                                                    @item.SubjectName
+                                                                    @item.SubjectName <span class="label label-danger">Unpublished (Hidden from Admin)</span>
                                                                 </td>
                                                                 <td>
                                                                     @item.FormTeacher

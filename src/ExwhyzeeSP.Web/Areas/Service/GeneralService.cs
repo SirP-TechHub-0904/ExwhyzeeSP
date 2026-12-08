@@ -341,7 +341,9 @@ namespace ExwhyzeeSP.Web.Areas.Service
             IEnumerable<EnrolledSubject> subname = new List<EnrolledSubject>();
             using (var db = new ApplicationDbContext())
             {
-                subname = db.EnrolledSubjects.Include(x => x.Subject).Include(x => x.Enrollments).AsNoTracking().Where(x => x.EnrollmentId == enrId && x.Subject.ShowSubject == true).OrderBy(x => x.Subject.SubjectName).AsEnumerable();
+                subname = db.EnrolledSubjects.Include(x => x.Subject).Include(x => x.Enrollments).AsNoTracking()
+                    .Where(x => x.EnrollmentId == enrId && (x.Subject.ShowSubject == true || x.TestScore > 0 || x.ExamScore > 0 || x.TotalScore > 0))
+                    .OrderBy(x => x.Subject.SubjectName).ToList();
 
             }
             return subname;

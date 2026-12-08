@@ -388,7 +388,7 @@ namespace ExwhyzeeSP.Web.Areas.Data.Services
                                     await db.SaveChangesAsync();
                                     count1++;
                                     //Get all subjects for the class level selected
-                                    var subjects = db.Subjects.Where(s => s.ClassLevelId == enrollment.ClassLevelId);
+                                    var subjects = db.Subjects.Where(s => s.ClassLevelId == enrollment.ClassLevelId && s.ShowSubject == true);
                                     var currentlevel = db.ClassLevels.FirstOrDefault(x => x.Id == classid).ClassName;
 
                                     //Add Subjects to the student
@@ -501,7 +501,7 @@ namespace ExwhyzeeSP.Web.Areas.Data.Services
                                     await db.SaveChangesAsync();
                                     count2++;
                                     //Get all subjects for the class level selected
-                                    var subjects = db.Subjects.Where(s => s.ClassLevelId == enrollment.ClassLevelId);
+                                    var subjects = db.Subjects.Where(s => s.ClassLevelId == enrollment.ClassLevelId && s.ShowSubject == true);
                                     var currentlevel = db.ClassLevels.FirstOrDefault(x => x.Id == classid).ClassName;
 
                                     //Add Subjects to the student
@@ -628,7 +628,7 @@ namespace ExwhyzeeSP.Web.Areas.Data.Services
                                 await db.SaveChangesAsync();
                                 count1++;
                                 //Get all subjects for the class level selected
-                                var subjects = db.Subjects.Where(s => s.ClassLevelId == enrollment.ClassLevelId);
+                                var subjects = db.Subjects.Where(s => s.ClassLevelId == enrollment.ClassLevelId && s.ShowSubject == true);
                                 var currentlevel = db.ClassLevels.FirstOrDefault(x => x.Id == classid).ClassName;
 
                                 //Add Subjects to the student
@@ -740,7 +740,7 @@ namespace ExwhyzeeSP.Web.Areas.Data.Services
                                 await db.SaveChangesAsync();
                                 count2++;
                                 //Get all subjects for the class level selected
-                                var subjects = db.Subjects.Where(s => s.ClassLevelId == enrollment.ClassLevelId);
+                                var subjects = db.Subjects.Where(s => s.ClassLevelId == enrollment.ClassLevelId && s.ShowSubject == true);
                                 var currentlevel = db.ClassLevels.FirstOrDefault(x => x.Id == classid).ClassName;
 
                                 //Add Subjects to the student
@@ -860,7 +860,7 @@ namespace ExwhyzeeSP.Web.Areas.Data.Services
                                 await db.SaveChangesAsync();
                                 count1++;
                                 //Get all subjects for the class level selected
-                                var subjects = db.Subjects.Where(s => s.ClassLevelId == enrollment.ClassLevelId);
+                                var subjects = db.Subjects.Where(s => s.ClassLevelId == enrollment.ClassLevelId && s.ShowSubject == true);
                                 var currentlevel = db.ClassLevels.FirstOrDefault(x => x.Id == classid).ClassName;
 
                                 //Add Subjects to the student
@@ -1041,7 +1041,7 @@ namespace ExwhyzeeSP.Web.Areas.Data.Services
                         await db.SaveChangesAsync();
 
                         //Get all subjects for the class level selected
-                        var subjects = db.Subjects.Where(s => s.ClassLevelId == enrollment.ClassLevelId);
+                        var subjects = db.Subjects.Where(s => s.ClassLevelId == enrollment.ClassLevelId && s.ShowSubject == true);
                         var currentlevel = db.ClassLevels.FirstOrDefault(x => x.Id == ClassLevelId).ClassName;
 
                         try
@@ -1287,7 +1287,7 @@ namespace ExwhyzeeSP.Web.Areas.Data.Services
                         await db.SaveChangesAsync();
 
                         //Get all subjects for the class level selected
-                        var subjects = db.Subjects.Where(s => s.ClassLevelId == enrollment.ClassLevelId);
+                        var subjects = db.Subjects.Where(s => s.ClassLevelId == enrollment.ClassLevelId && s.ShowSubject == true);
                         var currentlevel = db.ClassLevels.FirstOrDefault(x => x.Id == ClassLevelId).ClassName;
                         try
                         {
@@ -1522,7 +1522,7 @@ namespace ExwhyzeeSP.Web.Areas.Data.Services
                         await db.SaveChangesAsync();
 
                         //Get all subjects for the class level selected
-                        var subjects = db.Subjects.Where(s => s.ClassLevelId == enrollment.ClassLevelId);
+                        var subjects = db.Subjects.Where(s => s.ClassLevelId == enrollment.ClassLevelId && s.ShowSubject == true);
                         var currentlevel = db.ClassLevels.FirstOrDefault(x => x.Id == ClassLevelId).ClassName;
 
                         //Add Subjects to the student
@@ -1634,7 +1634,7 @@ namespace ExwhyzeeSP.Web.Areas.Data.Services
                     await db.SaveChangesAsync();
 
                     //Get all subjects for the class level selected
-                    var subjects = db.Subjects.Where(s => s.ClassLevelId == enrollment.ClassLevelId);
+                    var subjects = db.Subjects.Where(s => s.ClassLevelId == enrollment.ClassLevelId && s.ShowSubject == true);
                     var currentlevel = db.ClassLevels.FirstOrDefault(x => x.Id == ClassLevelId).ClassName;
 
                     //Add Subjects to the student
@@ -1746,7 +1746,7 @@ namespace ExwhyzeeSP.Web.Areas.Data.Services
                     await db.SaveChangesAsync();
 
                     //Get all subjects for the class level selected
-                    var subjects = db.Subjects.Where(s => s.ClassLevelId == enrollment.ClassLevelId);
+                    var subjects = db.Subjects.Where(s => s.ClassLevelId == enrollment.ClassLevelId && s.ShowSubject == true);
                     var currentlevel = db.ClassLevels.FirstOrDefault(x => x.Id == ClassLevelId).ClassName;
 
                     //Add Subjects to the student
@@ -1843,7 +1843,7 @@ namespace ExwhyzeeSP.Web.Areas.Data.Services
                 await db.SaveChangesAsync();
 
                 //Get all subjects for the class level selected
-                var subjects = db.Subjects.Where(s => s.ClassLevelId == enrollment.ClassLevelId);
+                var subjects = db.Subjects.Where(s => s.ClassLevelId == enrollment.ClassLevelId && s.ShowSubject == true);
                 var currentlevel = db.ClassLevels.FirstOrDefault(x => x.Id == ClassLevelId).ClassName;
 
                 //Add Subjects to the student
@@ -1941,7 +1941,7 @@ namespace ExwhyzeeSP.Web.Areas.Data.Services
                     await db.SaveChangesAsync();
 
                     //Get all subjects for the class level selected
-                    var subjects = db.Subjects.Where(s => s.ClassLevelId == enrollment.ClassLevelId);
+                    var subjects = db.Subjects.Where(s => s.ClassLevelId == enrollment.ClassLevelId && s.ShowSubject == true);
                     var currentlevel = db.ClassLevels.FirstOrDefault(x => x.Id == ClassLevelId).ClassName;
 
                     //Add Subjects to the student

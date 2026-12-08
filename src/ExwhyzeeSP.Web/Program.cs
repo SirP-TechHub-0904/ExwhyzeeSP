@@ -117,16 +117,21 @@ builder.Services.AddScoped<ExwhyzeeSP.Services.IDelegatedSsoService, ExwhyzeeSP.
 builder.Services.AddScoped<ExwhyzeeSP.Services.IAuditLogService, ExwhyzeeSP.Services.AuditLogService>();
 builder.Services.AddScoped<ExwhyzeeSP.Services.IEmailLoggingService, ExwhyzeeSP.Services.EmailLoggingService>();
 builder.Services.AddTransient<Microsoft.AspNetCore.Mvc.ViewFeatures.IHtmlGenerator, ExwhyzeeSP.Web.Services.CustomHtmlGenerator>();
-builder.Services.AddControllersWithViews()
+var mvcBuilder = builder.Services.AddControllersWithViews()
     .AddJsonOptions(options =>
     {
         // Maintain PascalCase (e.g. Value, Text, Id, Name) for SelectList and DTOs to match legacy jQuery AJAX scripts
         options.JsonSerializerOptions.PropertyNamingPolicy = null;
         options.JsonSerializerOptions.PropertyNameCaseInsensitive = true;
-    })
-    .AddRazorRuntimeCompilation();
+    });
 
-builder.Services.AddRazorPages().AddRazorRuntimeCompilation();
+var razorPagesBuilder = builder.Services.AddRazorPages();
+
+if (builder.Environment.IsDevelopment())
+{
+    mvcBuilder.AddRazorRuntimeCompilation();
+    razorPagesBuilder.AddRazorRuntimeCompilation();
+}
 
 var app = builder.Build();
 

@@ -54,6 +54,9 @@ jobs:
           password: ${{ secrets.SERVER_PASSWORD }}
           port: ${{ secrets.SERVER_PORT || 22 }}
           script: |
+            # Clean stale loose Razor views so compiled DLL views always take effect (preserves .env & wwwroot)
+            rm -rf /var/www/divinethreshers-web/Areas /var/www/divinethreshers-web/Views /var/www/divinethreshers-web/Pages
+
             # Ensure target folder and file permissions
             mkdir -p /var/www/divinethreshers-web
             chown -R www-data:www-data /var/www/divinethreshers-web

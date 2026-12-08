@@ -404,11 +404,15 @@ namespace ExwhyzeeSP.Web.Areas.Admin.Controllers
         // GET: Admin/Settings/Edit/5
         public async Task<ActionResult> Edit(int? id)
         {
+            Setting setting;
             if (id == null)
             {
-                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+                setting = await db.Settings.FirstOrDefaultAsync();
             }
-            var setting = await _settingService.Get(id);
+            else
+            {
+                setting = await _settingService.Get(id);
+            }
             if (setting == null)
             {
                 return NotFound();

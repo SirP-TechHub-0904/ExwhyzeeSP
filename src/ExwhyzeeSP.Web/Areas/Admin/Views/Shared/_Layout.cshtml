@@ -616,17 +616,31 @@
                         </li>
                         <li class="treeview">
                             <a href="#">
+                                <i class="fa fa-sliders"></i> <span>UI Settings</span>
+                                <span class="pull-right-container">
+                                    <i class="fa fa-angle-left pull-right"></i>
+                                </span>
+                            </a>
+                            <ul class="treeview-menu">
+                                <li><a href="/MisContent/WebSetting"><i class="fa fa-globe"></i> Website Settings Overview</a></li>
+                                <li><a href="/MisContent/WebSetting/Update"><i class="fa fa-edit"></i> Edit Branding &amp; Contact</a></li>
+                                <li><a href="/MisContent/WebSetting/UiProperty"><i class="fa fa-sliders"></i> UI &amp; Login Properties</a></li>
+                                <li><a href="/MisContent/WebSetting/DesignSettings"><i class="fa fa-css3"></i> Custom CSS, JS &amp; Config</a></li>
+                                <li><a href="/Admin/Settings/Edit"><i class="fa fa-university"></i> School Profile &amp; Principal/Rector</a></li>
+                                <li><a href="@Url.Action("SuperDetails", "Settings", new { area = "Admin" })"><i class="fa fa-cogs"></i> Super Settings</a></li>
+                                <li><a href="@Url.Action("UpdateSchoolLogo", "Settings", new { area = "Admin" })"><i class="fa fa-image"></i> Update School Logo</a></li>
+                                <li><a href="/MisContent/FileManager"><i class="fa fa-folder-open text-yellow"></i> File Manager (Copy URL)</a></li>
+                                <li><a href="/MisContent/Template" target="_blank"><i class="fa fa-desktop"></i> UI Themes &amp; Section Samples</a></li>
+                            </ul>
+                        </li>
+                        <li class="treeview">
+                            <a href="#">
                                 <i class="fa fa-globe"></i> <span>Website & Content CMS</span>
                                 <span class="pull-right-container">
                                     <i class="fa fa-angle-left pull-right"></i>
                                 </span>
                             </a>
                             <ul class="treeview-menu">
-                                <li><a href="/MisContent/WebSetting"><i class="fa fa-cogs"></i> Website Settings & Theme</a></li>
-                                <li><a href="/MisContent/Template" target="_blank"><i class="fa fa-desktop"></i> UI Themes & Section Samples</a></li>
-                                <li><a href="/MisContent/WebSetting/UiProperty"><i class="fa fa-sliders"></i> UI Properties</a></li>
-                                <li><a href="/MisContent/WebSetting/DesignSettings"><i class="fa fa-paint-brush"></i> Design Settings</a></li>
-                                <li><a href="/MisContent/FileManager"><i class="fa fa-folder-open text-yellow"></i> File Manager</a></li>
                                 <li><a href="/MisContent/ISliders"><i class="fa fa-picture-o"></i> Sliders & Banners</a></li>
                                 <li><a href="/MisContent/IPages/Main"><i class="fa fa-file-text-o"></i> Web Pages & Menus</a></li>
                                 <li><a href="/MisContent/IPages/Category"><i class="fa fa-folder-open-o"></i> Page Categories</a></li>

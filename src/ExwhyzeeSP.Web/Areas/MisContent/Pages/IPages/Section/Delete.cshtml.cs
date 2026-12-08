@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -48,15 +48,29 @@ namespace ExwhyzeeSP.Web.Areas.MisContent.Pages.IPages.Section
                 return NotFound();
             }
 
-            PageSection = await _context.PageSections.FindAsync(id);
+            PageSection = await _context.PageSections
+                .Include(p => p.PageSectionLists)
+                .FirstOrDefaultAsync(p => p.Id == id);
 
+            long? webPageId = null;
             if (PageSection != null)
             {
+                webPageId = PageSection.WebPageId;
+                if (PageSection.PageSectionLists != null && PageSection.PageSectionLists.Any())
+                {
+                    _context.PageSectionLists.RemoveRange(PageSection.PageSectionLists);
+                }
                 _context.PageSections.Remove(PageSection);
-                await _context.SaveChangesAsync(); TempData["success"] = "Successful";
+                await _context.SaveChangesAsync();
+                TempData["success"] = "Section deleted successfully.";
             }
 
-            return RedirectToPage("/IPages/Main/Details", new {id = PageSection.WebPageId});
+            if (webPageId.HasValue)
+            {
+                return RedirectToPage("/IPages/Main/Details", new { id = webPageId.Value });
+            }
+
+            return RedirectToPage("./Index");
         }
     }
 }

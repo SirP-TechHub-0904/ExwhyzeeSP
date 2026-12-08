@@ -1,4 +1,4 @@
-﻿@using System.Text.RegularExpressions;
+@using System.Text.RegularExpressions;
 @using ExwhyzeeSP.Services;
 
 @{
@@ -78,13 +78,6 @@
                             {
                                 <li>
                                     <a asp-page="/UHSource">@supersetting.ProductTitle</a>
-
-                                </li>
-                            }
-                            @if (supersetting.ActivateProfilePortfolio == true && supersetting.ShowInFooterPortfolio == true)
-                            {
-                                <li>
-                                    <a asp-page="/PortfolioAccount">@supersetting.PortfolioTitle</a>
 
                                 </li>
                             }
@@ -289,13 +282,6 @@ else if (supersetting.TemplateLayoutKey == "Layout2222")
 
                                         </li>
                                     }
-                                    @if (supersetting.ActivateProfilePortfolio == true && supersetting.ShowInFooterPortfolio == true)
-                                    {
-                                        <li>
-                                            <a asp-page="/PortfolioAccount">@supersetting.PortfolioTitle</a>
-
-                                        </li>
-                                    }
                                     @if (xsetting.ShowContactUsFooter == true)
                                     {
                                         <li>
@@ -453,20 +439,6 @@ else if (supersetting.TemplateLayoutKey == "Layout4444")
                                 {
                                     <li>
                                         <i class="fas fa-chevron-right"></i>  <a asp-page="/UHSource">@supersetting.ProductTitle</a>
-
-                                    </li>
-                                }
-                                @if (supersetting.ActivateProfilePortfolio == true && supersetting.ShowInFooterPortfolio == true)
-                                {
-                                    <li>
-                                        <i class="fas fa-chevron-right"></i>    <a asp-page="/PortfolioAccount">@supersetting.PortfolioTitle</a>
-
-                                    </li>
-                                }
-                                @if (supersetting.ActivateProfilePortfolio == true && supersetting.ShowInFooterPortfolio == true)
-                                {
-                                    <li>
-                                        <i class="fas fa-chevron-right"></i>  <a asp-page="/PortfolioAccount">@supersetting.PortfolioTitle</a>
 
                                     </li>
                                 }
@@ -673,13 +645,6 @@ else if (supersetting.TemplateLayoutKey == "Layout5555")
 
                                     </li>
                                 }
-                                @if (supersetting.ActivateProfilePortfolio == true && supersetting.ShowInFooterPortfolio == true)
-                                {
-                                    <li>
-                                        <a asp-page="/PortfolioAccount">@supersetting.PortfolioTitle</a>
-
-                                    </li>
-                                }
                                 @if (xsetting.ShowContactUsFooter == true)
                                 {
                                     <li>
@@ -862,13 +827,6 @@ else if (supersetting.TemplateLayoutKey == "Layout6666")
                                                 {
                                                     <li class="pb-3">
                                                         <a asp-page="/UHSource">@supersetting.ProductTitle</a>
-
-                                                    </li>
-                                                }
-                                                @if (supersetting.ActivateProfilePortfolio == true && supersetting.ShowInFooterPortfolio == true)
-                                                {
-                                                    <li class="pb-3">
-                                                        <a asp-page="/PortfolioAccount">@supersetting.PortfolioTitle</a>
 
                                                     </li>
                                                 }
@@ -1088,13 +1046,6 @@ else if (supersetting.TemplateLayoutKey == "Layout7777")
 
                                                 </li>
                                             }
-                                            @if (supersetting.ActivateProfilePortfolio == true && supersetting.ShowInFooterPortfolio == true)
-                                            {
-                                                <li>
-                                                    <a asp-page="/PortfolioAccount">@supersetting.PortfolioTitle</a>
-
-                                                </li>
-                                            }
                                             @if (xsetting.ShowContactUsFooter == true)
                                             {
                                                 <li>
@@ -1310,13 +1261,6 @@ else if (supersetting.TemplateLayoutKey == "Layout8888")
 
                                     </li>
                                 }
-                                @if (supersetting.ActivateProfilePortfolio == true && supersetting.ShowInFooterPortfolio == true)
-                                {
-                                    <li>
-                                        <a asp-page="/PortfolioAccount"><i class="fas fa-angle-right"></i> @supersetting.PortfolioTitle</a>
-
-                                    </li>
-                                }
                                 @if (xsetting.ShowContactUsFooter == true)
                                 {
                                     <li>
@@ -1456,13 +1400,6 @@ else if (supersetting.TemplateLayoutKey == "Layout8888")
                                 {
                                     <li>
                                         <a asp-page="/UHSource"><i class="fas fa-angle-right"></i> @supersetting.ProductTitle</a>
-
-                                    </li>
-                                }
-                                @if (supersetting.ActivateProfilePortfolio == true && supersetting.ShowInFooterPortfolio == true)
-                                {
-                                    <li>
-                                        <a asp-page="/PortfolioAccount"><i class="fas fa-angle-right"></i> @supersetting.PortfolioTitle</a>
 
                                     </li>
                                 }
@@ -1640,13 +1577,6 @@ else if (supersetting.TemplateLayoutKey == "Layout9999")
                                         {
                                             <li>
                                                 <a asp-page="/UHSource">@supersetting.ProductTitle</a>
-
-                                            </li>
-                                        }
-                                        @if (supersetting.ActivateProfilePortfolio == true && supersetting.ShowInFooterPortfolio == true)
-                                        {
-                                            <li>
-                                                <a asp-page="/PortfolioAccount">@supersetting.PortfolioTitle</a>
 
                                             </li>
                                         }
@@ -1907,13 +1837,6 @@ else if (supersetting.TemplateLayoutKey == "Layout12121212")
 
                                                 </li>
                                             }
-                                            @if (supersetting.ActivateProfilePortfolio == true && supersetting.ShowInFooterPortfolio == true)
-                                            {
-                                                <li class="menu-item">
-                                                    <a asp-page="/PortfolioAccount">@supersetting.PortfolioTitle</a>
-
-                                                </li>
-                                            }
                                             @if (xsetting.ShowContactUsFooter == true)
                                             {
                                                 <li class="menu-item">
@@ -2075,13 +1998,6 @@ else if (supersetting.TemplateLayoutKey == "Layout13131313")
                                     {
                                         <li class="menu-item">
                                             <a asp-page="/UHSource">@supersetting.ProductTitle</a>
-
-                                        </li>
-                                    }
-                                    @if (supersetting.ActivateProfilePortfolio == true && supersetting.ShowInFooterPortfolio == true)
-                                    {
-                                        <li class="menu-item">
-                                            <a asp-page="/PortfolioAccount">@supersetting.PortfolioTitle</a>
 
                                         </li>
                                     }

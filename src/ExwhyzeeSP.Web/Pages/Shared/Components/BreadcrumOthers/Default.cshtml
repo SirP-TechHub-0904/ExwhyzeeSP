@@ -1,4 +1,4 @@
-﻿@using System.Text.RegularExpressions;
+@using System.Text.RegularExpressions;
 @{
     ExwhyzeeSP.Core.Entities.Setting xsetting = ViewBag.setting;
     ExwhyzeeSP.Core.Models.SuperSetting supersetting = ViewBag.supersetting;
@@ -275,13 +275,6 @@ else if (supersetting.TemplateLayoutKey == "Layout5555")
 
                                                     </li>
                                                 }
-                                                @if (supersetting.ActivateProfilePortfolio == true && supersetting.ShowInMenuPortfolio == true)
-                                                {
-                                                    <li>
-                                                        <a asp-page="/PortfolioAccount">@supersetting.PortfolioTitle</a>
-
-                                                    </li>
-                                                }
                                                 @if (xsetting.ShowContactUsMenu == true)
                                                 {
                                                     <li>
@@ -483,13 +476,6 @@ else if (supersetting.TemplateLayoutKey == "Layout5555")
                         {
                             <li>
                                 <a asp-page="/Bpg">@xsetting.BlogDisplayTitle</a>
-
-                            </li>
-                        }
-                        @if (supersetting.ActivateProfilePortfolio == true && supersetting.ShowInMenuPortfolio == true)
-                        {
-                            <li>
-                                <a asp-page="/PortfolioAccount">@supersetting.PortfolioTitle</a>
 
                             </li>
                         }
@@ -797,13 +783,6 @@ else if (supersetting.TemplateLayoutKey == "Layout6666")
                                                 {
                                                     <li>
                                                         <a asp-page="/Bpg">@xsetting.BlogDisplayTitle</a>
-
-                                                    </li>
-                                                }
-                                                @if (supersetting.ActivateProfilePortfolio == true && supersetting.ShowInMenuPortfolio == true)
-                                                {
-                                                    <li>
-                                                        <a asp-page="/PortfolioAccount">@supersetting.PortfolioTitle</a>
 
                                                     </li>
                                                 }
@@ -1128,13 +1107,6 @@ else if (supersetting.TemplateLayoutKey == "Layout7777")
 
                                 </li>
                             }
-                            @if (supersetting.ActivateProfilePortfolio == true && supersetting.ShowInMenuPortfolio == true)
-                            {
-                                <li class="menu-item nav-item">
-                                    <a class="nav-link link_hd" asp-page="/PortfolioAccount">@supersetting.PortfolioTitle</a>
-
-                                </li>
-                            }
                             @if (xsetting.ShowContactUsMenu == true)
                             {
                                 <li class="menu-item nav-item">
@@ -1448,13 +1420,6 @@ else if (supersetting.TemplateLayoutKey == "Layout8888")
                                                     </ul>
                                                 </li>
                                             }
-                                        }
-                                        @if (supersetting.ActivateProfilePortfolio == true && supersetting.ShowInMenuPortfolio == true)
-                                        {
-                                            <li class="nav-item">
-                                                <a class="nav-link" asp-page="/PortfolioAccount">@supersetting.PortfolioTitle</a>
-
-                                            </li>
                                         }
                                         @if (xsetting.ShowContactUsMenu == true)
                                         {
@@ -2000,13 +1965,6 @@ else if (supersetting.TemplateLayoutKey == "Layout8888")
                                             }
                                         }
 
-                                        @if (supersetting.ActivateProfilePortfolio == true && supersetting.ShowInMenuPortfolio == true)
-                                        {
-                                            <li class="nav-item">
-                                                <a class="nav-link" asp-page="/PortfolioAccount">@supersetting.PortfolioTitle</a>
-
-                                            </li>
-                                        }
                                         @if (xsetting.ShowContactUsMenu == true)
                                         {
                                             <li class="nav-item">
